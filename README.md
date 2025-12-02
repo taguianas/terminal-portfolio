@@ -148,3 +148,8 @@ To personalize this portfolio for yourself:
 * **Role:** Cyber Security Specialist & Full Stack Developer
 * **GitHub:** [@anas-tagui](https://github.com/taguianas)
 * **Email:** [](mailto:)
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
