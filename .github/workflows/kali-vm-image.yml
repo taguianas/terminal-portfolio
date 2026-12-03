@@ -51,7 +51,7 @@ jobs:
         uses: docker/setup-qemu-action@v3
 
       - name: Build the i386 Kali image
-        run: docker build --platform=linux/386 --tag $TAG kali-vm
+        run: docker build --network=host --platform=linux/386 --tag $TAG kali-vm
 
       - name: Create container
         run: echo "CONTAINER_ID=$(docker create --platform=linux/386 $TAG)" >> $GITHUB_ENV
