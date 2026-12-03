@@ -60,12 +60,13 @@ def erase_file(path, required=False):
             raise RuntimeError("Expected old resume was not found")
         return
     blocks = [int(value) for value in debug(f"blocks {path}").stdout.split()]
-    # Zero original blocks before unlinking, including blocks freed by a shorter file.
+    # Unlink while the indirect block pointers are intact, then clear freed blocks
+    # before any new allocation can reuse them.
+    debug(f"rm {path}", write=True)
     with IMAGE.open("r+b") as image:
         for block in blocks:
             image.seek(block * block_size)
             image.write(bytes(block_size))
-    debug(f"rm {path}", write=True)
     with IMAGE.open("rb") as image:
         for block in blocks:
             image.seek(block * block_size)
