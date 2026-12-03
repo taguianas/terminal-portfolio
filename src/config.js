@@ -9,21 +9,18 @@
 export const CONFIG = {
   wallpaper: '/wallpaper.jpg', // desktop + login background
   logo: '/logo.png',           // menu button, login screen, neofetch
-  resume: '/resume.pdf',
 
   user: 'visitor',
   host: 'anas',
   fullName: 'Anas Tagui',
   title: 'Cybersecurity Engineering Student',
-  email: '',
   github: 'taguianas',
   linkedin: 'https://www.linkedin.com/in/taguianas',
   tryhackme: 'https://tryhackme.com/p/anastagui',
 
   // Contact form (the Mail app). Create a free form at https://formspree.io,
   // then paste its endpoint here (e.g. 'https://formspree.io/f/abcdwxyz').
-  // Leave empty and the Mail app falls back to opening the visitor's email
-  // client with a prefilled message instead.
+  // Leave empty to direct visitors to LinkedIn instead.
   contactEndpoint: '',
 
   osName: 'Kali GNU/Linux Rolling',

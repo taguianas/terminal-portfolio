@@ -29,7 +29,6 @@ export const COMMANDS = {
   msfconsole: 'Metasploit console (my projects)',
   github: 'Live GitHub repos (github [user])',
   weather: 'Live weather (weather <city>)',
-  resume: 'Open and download my resume',
   contact: 'How to reach me',
   recruiter: 'One-page profile for recruiters',
   mail: 'Open the mail app to contact me',
@@ -282,7 +281,7 @@ export default function Terminal({ initialCommand, onExit, active = true, mobile
       case 'help': {
         const groups = [
           ['Files', ['ls', 'cd', 'cat', 'open', 'pwd', 'mkdir', 'touch', 'echo']],
-          ['Portfolio', ['recruiter', 'mail', 'neofetch', 'nmap', 'msfconsole', 'resume', 'contact', 'github', 'weather']],
+          ['Portfolio', ['recruiter', 'mail', 'neofetch', 'nmap', 'msfconsole', 'contact', 'github', 'weather']],
           ['Desktop apps', ['kali-vm', 'firefox', 'thunar', 'mousepad', 'settings', 'top']],
           ['System', ['whoami', 'uname', 'ifconfig', 'date', 'history', 'clear', 'sudo', 'matrix', 'reboot', 'exit']],
         ];
@@ -573,19 +572,6 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
       case 'weather':
         if (!t) return txt('Usage: weather <city>   (e.g. weather Angers)');
         return { out: <WeatherWidget city={params.join(' ')} /> };
-
-      case 'resume':
-      case 'cv': {
-        const a = document.createElement('a');
-        a.href = CONFIG.resume;
-        a.download = `${CONFIG.fullName.replace(/\s+/g, '_')}_Resume.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        os.openPath([...HOME, 'resume.pdf']);
-        os.notify?.('Download complete', 'resume.pdf was saved to your Downloads folder.');
-        return { out: <div className={GREEN}>[+] Downloading resume.pdf ... done</div> };
-      }
 
       case 'contact':
         return txt(getNode(fs, [...HOME, 'contact.info']).content);

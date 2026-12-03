@@ -32,7 +32,6 @@ export const README = `
    Labs & CTF ...... labs/
    Certifications .. certifications.txt
    Education ....... education.txt
-   Resume (PDF) .... resume.pdf
    Contact ......... contact.info
 
  Have fun, and look around: there are a few hidden things.
@@ -53,7 +52,7 @@ understanding a system in depth so I can protect it better.
 Certified Google Cybersecurity, CEH in progress, TryHackMe Top 2%.
 Arabic and French native, English fluent, Spanish intermediate.
 
-Next:  cat experience.txt  |  ls projects  |  open resume.pdf
+Next:  cat experience.txt  |  ls projects
 `;
 
 export const SKILLS = `
@@ -147,7 +146,6 @@ Profiles
 export const CONTACT = `
 Contact
 =======
-Email ..... ${CONFIG.email}
 LinkedIn .. ${CONFIG.linkedin}
 GitHub .... https://github.com/${CONFIG.github}
 TryHackMe . https://tryhackme.com/p/anastagui

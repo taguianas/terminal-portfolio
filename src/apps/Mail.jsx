@@ -5,7 +5,7 @@ import { useOS } from '../os/OSContext';
 
 // A Thunderbird-style compose window. Visitors send a real message:
 // if CONFIG.contactEndpoint (a Formspree URL) is set, it is POSTed there;
-// otherwise it falls back to opening the visitor's own mail client.
+// otherwise visitors can contact me on LinkedIn.
 
 const DRAFT_KEY = 'mail-draft';
 
@@ -39,9 +39,7 @@ export default function Mail({ setTitle }) {
   const canSend = name.trim() && validEmail && body.trim() && status !== 'sending';
 
   const mailtoFallback = () => {
-    const lines = [`From: ${name} <${from}>`, '', body].join('\n');
-    const href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
-    window.location.href = href;
+    window.open(CONFIG.linkedin, '_blank', 'noopener,noreferrer');
     setStatus('fallback');
   };
 
@@ -91,9 +89,9 @@ export default function Mail({ setTitle }) {
     return (
       <Centered>
         <MailIcon size={52} className="text-[#5aa2ff] mb-4" />
-        <div className="text-xl font-semibold">Opening your email app</div>
-        <p className="text-[#aeb4c0] mt-2 max-w-sm text-center">Your message was handed to your email client, already addressed to {CONFIG.email}. Just press send there.</p>
-        <p className="text-[#7b8494] mt-3 text-[12.5px] max-w-sm text-center">Nothing happened? Email me directly at <a className="text-[#5aa2ff] underline" href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a>.</p>
+        <div className="text-xl font-semibold">Contact me on LinkedIn</div>
+        <p className="text-[#aeb4c0] mt-2 max-w-sm text-center">Continue the conversation on my LinkedIn profile.</p>
+        <p className="text-[#7b8494] mt-3 text-[12.5px] max-w-sm text-center"><a className="text-[#5aa2ff] underline" href={CONFIG.linkedin} target="_blank" rel="noreferrer">Open LinkedIn</a></p>
         <button onClick={() => setStatus('idle')} className="mt-6 px-4 py-2 rounded bg-[#2f3340] hover:bg-[#3a3f4d] text-sm">Back to the message</button>
       </Centered>
     );
@@ -121,7 +119,7 @@ export default function Mail({ setTitle }) {
       <form onSubmit={send} className="flex-1 flex flex-col min-h-0 overflow-y-auto">
         <Field label="To">
           <div className="flex items-center gap-2 text-[#c4c9d3]">
-            <span className="px-2 py-0.5 rounded bg-[#2f3340] text-[12.5px]">{CONFIG.fullName} &lt;{CONFIG.email}&gt;</span>
+            <span className="px-2 py-0.5 rounded bg-[#2f3340] text-[12.5px]">{CONFIG.fullName}</span>
           </div>
         </Field>
         <Field label="Your name">
@@ -154,14 +152,14 @@ export default function Mail({ setTitle }) {
         {status === 'error' && (
           <div className="flex items-center gap-2 px-4 py-2 bg-[#4a1f24] text-[#ffb4b4] text-[12.5px]">
             <AlertTriangle size={14} /> Could not send ({errorMsg}).{' '}
-            <button type="button" onClick={mailtoFallback} className="underline hover:text-white">Open my email app instead</button>
+            <button type="button" onClick={mailtoFallback} className="underline hover:text-white">Contact me on LinkedIn</button>
           </div>
         )}
 
         <div className="flex items-center gap-2 px-4 py-2 text-[11.5px] text-[#7b8494] border-t border-[#2b2e38]">
           <Shield size={13} /> {CONFIG.contactEndpoint
             ? 'Sent securely. Your address is used only to reply.'
-            : 'This opens your own email app, pre-addressed. Your address stays with you.'}
+            : 'Contact me on LinkedIn.'}
         </div>
       </form>
     </div>

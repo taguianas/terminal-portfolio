@@ -22,7 +22,7 @@ export default function Panel({ windows, activeId, workspace, setWorkspace, menu
     { app: 'browser', Icon: BrowserAppIcon, label: 'Firefox ESR' },
     { app: 'editor', Icon: EditorAppIcon, label: 'Text Editor' },
     { app: 'kalivm', Icon: KaliVMIcon, label: 'Kali Linux (real VM)' },
-    { app: 'mail', Icon: MailIcon, label: 'Contact me by email' },
+    { app: 'mail', Icon: MailIcon, label: 'Contact me' },
   ];
 
   const tasks = windows.filter((w) => w.ws === workspace);

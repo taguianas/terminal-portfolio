@@ -18,9 +18,8 @@ A portfolio that boots like a Kali Linux machine in the browser: GRUB, systemd b
   - Terminal (zsh-style Kali prompt, TAB completion, history, clickable `ls`)
   - File Manager (places, breadcrumbs, back/forward, hidden files)
   - Mousepad text editor
-  - Document Viewer for the resume PDF
   - Firefox with a start page of links
-- **Portfolio commands:** `nmap anas` (skills as open ports), `msfconsole` (projects as modules), `neofetch`, `github`, `weather <city>`, `resume`, `contact`.
+- **Portfolio commands:** `nmap anas` (skills as open ports), `msfconsole` (projects as modules), `neofetch`, `github`, `weather <city>`, `contact`.
 - **Easter eggs:** `sudo`, `rm -rf /`, `matrix`, hidden files (`ls -la`).
 - **Files you create are real:** `touch notes.txt` or `echo hi > hi.txt` makes the file appear on the desktop.
 - **Phones:** get a full-screen terminal with a touch toolbar.
@@ -62,7 +61,6 @@ Then open http://localhost:5173
 | :--- | :--- |
 | Wallpaper (desktop + login) | put an image at `public/wallpaper.jpg` |
 | Logo (menu button, login, neofetch) | put an image at `public/logo.png` (square, transparent PNG works best) |
-| Resume | replace `public/resume.pdf` |
 | Name, user, host, links | `src/config.js` |
 | Text of every file and folder | `src/data/fs.js` |
 | App menu categories | `src/os/AppMenu.jsx` |
@@ -94,7 +92,6 @@ Kali Linux is a trademark of OffSec Services Limited. This project is a personal
 
 **Anas Tagui**, cybersecurity engineering student at ESAIP
 - GitHub: [@taguianas](https://github.com/taguianas)
-- Email: [](mailto:)
 
 ## License
 

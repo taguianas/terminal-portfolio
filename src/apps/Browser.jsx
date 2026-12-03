@@ -19,8 +19,7 @@ const TILES = [
   { label: 'GitHub', url: `https://github.com/${CONFIG.github}`, color: '#24292f', letter: 'GH' },
   { label: 'LinkedIn', url: CONFIG.linkedin, color: '#0a66c2', letter: 'in' },
   { label: 'SecureCrypt', url: `https://github.com/${CONFIG.github}/encryption-app`, color: '#7a3cc4', letter: 'SC' },
-  { label: 'Resume', url: 'file:resume', color: '#c4373c', letter: 'CV' },
-  { label: 'Email me', url: `mailto:${CONFIG.email}`, color: '#b8860b', letter: '@' },
+  { label: 'Contact me', url: CONFIG.linkedin, color: '#b8860b', letter: '@' },
 ];
 
 const BOOKMARKS = [
@@ -72,7 +71,6 @@ export default function Browser({ url: startUrl = HOME_URL, setTitle }) {
 
   const nav = (u) => {
     if (!u) return;
-    if (u === 'file:resume') { os.openPath([...HOME, 'resume.pdf']); return; }
     if (u.startsWith('mailto:')) { window.location.href = u; return; }
     updateTab(tab.id, (t) => ({ ...t, hist: [...t.hist.slice(0, t.idx + 1), u], idx: t.idx + 1 }));
   };

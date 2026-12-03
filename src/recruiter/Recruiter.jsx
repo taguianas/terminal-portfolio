@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Download, Mail, MapPin, Printer, ArrowUpRight, Terminal as TerminalIcon, Briefcase, GraduationCap, ShieldCheck, Languages, Heart, Copy, Check } from 'lucide-react';
+import { Mail, MapPin, Printer, ArrowUpRight, Terminal as TerminalIcon, Briefcase, GraduationCap, ShieldCheck, Languages, Heart } from 'lucide-react';
 import { PROFILE as P, UI } from '../data/profile';
 
 // Recruiter mode: a clean, printable one-page profile for people who
@@ -41,7 +41,6 @@ const pick = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l
 
 export default function Recruiter({ onExit }) {
   const [lang, setLang] = useState(loadLang);
-  const [copied, setCopied] = useState(false);
   const [active, setActive] = useState('about');
   const scroller = useRef(null);
   const t = UI[lang];
@@ -68,9 +67,6 @@ export default function Recruiter({ onExit }) {
 
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  const copyEmail = async () => {
-    try { await navigator.clipboard.writeText(P.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* ignore */ }
-  };
 
   return (
     <div ref={scroller} className="recruiter-root fixed inset-0 z-[300000] overflow-y-auto bg-[#f6f7f9] text-[#16181d] font-sans antialiased" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
@@ -115,17 +111,14 @@ export default function Recruiter({ onExit }) {
             <p className="mt-1 text-[16px] text-[#4b5260]">{L.focus}</p>
             <p className="mt-4 flex items-center gap-1.5 text-[14px] text-[#6b7280]"><MapPin size={15} /> {L.location}</p>
             <div className="mt-7 flex flex-wrap gap-2.5 print:hidden">
-              <a href={P.resume} download="Anas_TAGUI_CV.pdf" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5fd6] hover:bg-[#174fb5] text-white font-medium text-[14.5px] shadow-sm">
-                <Download size={16} /> {t.download}
-              </a>
-              <a href={`mailto:${P.email}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#dfe2e7] hover:border-[#b9bfc9] font-medium text-[14.5px]">
+              <a href={P.links.linkedin} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#dfe2e7] hover:border-[#b9bfc9] font-medium text-[14.5px]">
                 <Mail size={16} /> {t.contact}
               </a>
               <IconLink href={P.links.linkedin} label="LinkedIn"><LinkedinIcon /></IconLink>
               <IconLink href={P.links.github} label="GitHub"><GithubIcon /></IconLink>
               <IconLink href={P.links.tryhackme} label="TryHackMe"><ThmIcon /></IconLink>
             </div>
-            <div className="hidden print:block mt-4 text-[13px]">{P.email} · linkedin.com/in/taguianas · github.com/taguianas</div>
+            <div className="hidden print:block mt-4 text-[13px]">linkedin.com/in/taguianas · github.com/taguianas</div>
           </div>
           <div className="justify-self-start md:justify-self-end order-first md:order-none">
             <div className="relative">
@@ -288,10 +281,8 @@ export default function Recruiter({ onExit }) {
             <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight">{t.ctaTitle}</h2>
             <p className="mt-2 text-[#aeb4c0] text-[15.5px]">{t.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <a href={`mailto:${P.email}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5fd6] hover:bg-[#2a6ef0] font-medium text-[14.5px]"><Mail size={16} /> {P.email}</a>
-              <button onClick={copyEmail} className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[14px]">{copied ? <Check size={15} /> : <Copy size={15} />}</button>
+              <a href={P.links.linkedin} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5fd6] hover:bg-[#2a6ef0] font-medium text-[14.5px]"><Mail size={16} /> LinkedIn</a>
               <a href={P.links.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-[14.5px]"><LinkedinIcon /> LinkedIn</a>
-              <a href={P.resume} download="Anas_TAGUI_CV.pdf" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-[14.5px]"><Download size={16} /> {t.download}</a>
             </div>
           </div>
           <button onClick={onExit} className="text-left rounded-xl border border-white/15 hover:border-[#5aa2ff]/60 bg-white/[0.03] p-5 max-w-sm transition-colors group">

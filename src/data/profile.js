@@ -1,19 +1,15 @@
 // ---------------------------------------------------------------
 //  Recruiter profile (FR / EN).
-//  Source of truth: Anas's CV (October 2026). Keep it in sync with
-//  public/resume.pdf. Nothing here may be invented.
 // ---------------------------------------------------------------
 
 export const PROFILE = {
   name: 'Anas Tagui',
   photo: '/photo.jpg',
-  email: '',
   links: {
     linkedin: 'https://www.linkedin.com/in/taguianas',
     github: 'https://github.com/taguianas',
     tryhackme: 'https://tryhackme.com/p/anastagui',
   },
-  resume: '/resume.pdf',
 
   fr: {
     title: 'Étudiant ingénieur en cybersécurité',
@@ -242,7 +238,6 @@ export const PROFILE = {
 export const UI = {
   fr: {
     nav: ['Profil', 'Expérience', 'Projets', 'Compétences', 'Formation', 'Bénévolat'],
-    download: 'Télécharger le CV',
     contact: 'Me contacter',
     about: 'Profil',
     experience: 'Expérience professionnelle',
@@ -265,7 +260,6 @@ export const UI = {
   },
   en: {
     nav: ['About', 'Experience', 'Projects', 'Skills', 'Education', 'Volunteering'],
-    download: 'Download resume',
     contact: 'Contact me',
     about: 'About',
     experience: 'Experience',

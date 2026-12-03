@@ -45,7 +45,6 @@ ID_LIKE=debian
       'education.txt': file(EDUCATION),
       'certifications.txt': file(CERTIFICATIONS),
       'contact.info': file(CONTACT),
-      'resume.pdf': { type: 'pdf', src: CONFIG.resume },
       projects: dir({
         'PhishGuard-AI.txt': file(P_PHISHGUARD),
         'SOC-Home-Lab.txt': file(P_SOCLAB),
