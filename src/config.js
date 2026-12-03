@@ -9,13 +9,11 @@
 export const CONFIG = {
   wallpaper: '/wallpaper.jpg', // desktop + login background
   logo: '/logo.png',           // menu button, login screen, neofetch
-  resume: '/resume.pdf',
 
   user: 'visitor',
   host: 'anas',
   fullName: 'Anas Tagui',
   title: 'Cybersecurity Engineering Student',
-  email: '',
   github: 'taguianas',
   linkedin: 'https://www.linkedin.com/in/anas-tagui-7b0599241/',
 

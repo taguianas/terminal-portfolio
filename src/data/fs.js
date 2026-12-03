@@ -23,7 +23,7 @@ const README = `
  Kali Linux desktop, so use it the way you prefer:
 
    * Mouse:    double-click the icons on the desktop
-               (about.txt, projects, resume.pdf ...)
+               (about.txt, projects ...)
    * Terminal: type "help" to see every command
                try:  ls   cat about.txt   nmap anas
    * Real Kali: double-click "Kali Linux (real VM)" or
@@ -35,7 +35,6 @@ const README = `
    About me ........ about.txt
    Skills .......... skills.md
    Projects ........ projects/
-   Resume (PDF) .... resume.pdf
    Contact ......... contact.info
 
  Have fun, and look around: there are a few hidden things.
@@ -54,7 +53,7 @@ looking for a work-study program (alternance).
 I like technical challenges in security and networks, and I want
 to help keep your projects secure.
 
-Next:  cat skills.md   |   ls projects   |   open resume.pdf
+Next:  cat skills.md   |   ls projects
 `;
 
 const SKILLS = `
@@ -104,7 +103,6 @@ Snooker club (affiliated with FFB)
 const CONTACT = `
 Secure comm channels
 --------------------
-Email ..... ${CONFIG.email}
 LinkedIn .. ${CONFIG.linkedin}
 GitHub .... https://github.com/${CONFIG.github}
 
@@ -191,7 +189,6 @@ ID_LIKE=debian
       'education.txt': file(EDUCATION),
       'volunteering.txt': file(VOLUNTEERING),
       'contact.info': file(CONTACT),
-      'resume.pdf': { type: 'pdf', src: CONFIG.resume },
       projects: dir({
         'SecureCrypt.txt': file(SECURECRYPT),
         'snooker-shootout.txt': file(SNOOKER),

@@ -24,13 +24,12 @@ export function buildMenu(act) {
     snooker: { name: 'Snooker Shoot-Out', desc: 'Live tournament web app', Icon: I(Globe, '#4fd16b'), run: () => act.url('https://shootoutangers.netlify.app/') },
     github: { name: 'github', desc: 'Live repositories via the API', Icon: I(Network, '#e6e6e6'), run: () => act.cmd('github') },
     wifi: { name: 'ifconfig', desc: 'Network interfaces', Icon: I(Wifi, '#56b6c2'), run: () => act.cmd('ifconfig') },
-    resume: { name: 'resume.pdf', desc: 'Read or download my resume', Icon: I(FileText, '#e5484d'), run: () => act.file('resume.pdf') },
-    contact: { name: 'contact', desc: 'Email, LinkedIn, GitHub', Icon: I(Users, '#5aa2ff'), run: () => act.file('contact.info') },
+    contact: { name: 'contact', desc: 'LinkedIn, GitHub', Icon: I(Users, '#5aa2ff'), run: () => act.file('contact.info') },
     volunteering: { name: 'volunteering', desc: 'Cop1 Angers and more', Icon: I(Users, '#4fd16b'), run: () => act.file('volunteering.txt') },
     neofetch: { name: 'neofetch', desc: 'System information', Icon: I(Settings, '#9aa3b2'), run: () => act.cmd('neofetch') },
   };
   const cats = [
-    ['Favorites', Star, ['kalivm', 'terminal', 'files', 'firefox', 'about', 'resume', 'contact']],
+    ['Favorites', Star, ['kalivm', 'terminal', 'files', 'firefox', 'about', 'contact']],
     ['Recently Used', Clock3, ['about', 'nmap', 'msf']],
     ['All Applications', LayoutGrid, Object.keys(items)],
     ['01 - Information Gathering', Radar, ['about', 'nmap', 'edu']],
@@ -39,7 +38,7 @@ export function buildMenu(act) {
     ['05 - Password Attacks', KeyRound, ['securecrypt']],
     ['06 - Wireless Attacks', Wifi, ['wifi']],
     ['08 - Exploitation Tools', Crosshair, ['msf', 'projects', 'github']],
-    ['12 - Reporting Tools', FileText, ['resume', 'volunteering']],
+    ['12 - Reporting Tools', FileText, ['volunteering']],
     ['13 - Social Engineering Tools', Users, ['contact']],
     ['Usual Applications', Wrench, ['kalivm', 'terminal', 'files', 'firefox', 'editor', 'neofetch']],
   ];

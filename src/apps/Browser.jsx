@@ -9,8 +9,7 @@ const TILES = [
   { label: 'LinkedIn', url: CONFIG.linkedin, color: '#0a66c2', letter: 'in' },
   { label: 'Snooker App', url: 'https://shootoutangers.netlify.app/', color: '#1f8f4e', letter: 'SO' },
   { label: 'SecureCrypt', url: `https://github.com/${CONFIG.github}/encryption-app`, color: '#7a3cc4', letter: 'SC' },
-  { label: 'Resume', url: 'file:resume', color: '#c4373c', letter: 'CV' },
-  { label: 'Email me', url: `mailto:${CONFIG.email}`, color: '#b8860b', letter: '@' },
+  { label: 'Contact me', url: CONFIG.linkedin, color: '#b8860b', letter: '@' },
 ];
 
 function hostOf(url) {
@@ -32,7 +31,6 @@ export default function Browser({ url: startUrl = 'about:home', setTitle }) {
   }, [url, setTitle]);
 
   const nav = (u) => {
-    if (u === 'file:resume') { os.openPath([...HOME, 'resume.pdf']); return; }
     if (u.startsWith('mailto:')) { window.location.href = u; return; }
     setHist((h) => [...h.slice(0, idx + 1), u]);
     setIdx((i) => i + 1);
