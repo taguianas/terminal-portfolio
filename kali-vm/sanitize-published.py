@@ -31,7 +31,7 @@ with IMAGE.open("wb") as image:
 
 
 def fetch_chunk(index):
-    data = download(f"kali.ext2.c{index:06d}.txt")
+    data = download(f"kali.ext2.c{index:06x}.txt")
     if len(data) != min(CHUNK_SIZE, size - index * CHUNK_SIZE):
         raise RuntimeError("Incomplete image chunk")
     with IMAGE.open("r+b") as image:
