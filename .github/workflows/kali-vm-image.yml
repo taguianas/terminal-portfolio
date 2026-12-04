@@ -65,6 +65,8 @@ jobs:
 
       - name: Set up QEMU (i386 emulation for the build)
         uses: docker/setup-qemu-action@v3
+        with:
+          platforms: '386'
 
       - name: Build the i386 Kali image
         run: |
