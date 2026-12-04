@@ -96,3 +96,11 @@ Kali Linux is a trademark of OffSec Services Limited. This project is a personal
 ## License
 
 MIT
+
+## Availability
+
+Je recherche un stage de fin d’études de 6 mois en cybersécurité ou sécurité de l’IA à partir de juin 2027.
+
+I am seeking a six-month final-year internship in cybersecurity or AI security starting in June 2027.
+
+Contact: [LinkedIn](https://www.linkedin.com/in/taguianas).

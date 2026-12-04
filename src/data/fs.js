@@ -46,9 +46,10 @@ Hello, friend.
 I am ${CONFIG.fullName}, a cybersecurity engineering student and
 full stack developer.
 
-I am in my fourth year of engineering studies at ESAIP (Angers,
-France), specializing in cybersecurity and networks, and I am
-looking for a work-study program (alternance).
+I am in my fifth year of engineering studies at ESAIP (Angers,
+France), specializing in cybersecurity and networks.
+I am seeking a six-month final-year internship in cybersecurity
+or AI security starting in June 2027.
 
 I like technical challenges in security and networks, and I want
 to help keep your projects secure.
@@ -106,8 +107,8 @@ Secure comm channels
 LinkedIn .. ${CONFIG.linkedin}
 GitHub .... https://github.com/${CONFIG.github}
 
-Open to work-study (alternance) opportunities in
-cybersecurity, networks and systems.
+I am seeking a six-month final-year internship in cybersecurity
+or AI security starting in June 2027.
 `;
 
 const SECURECRYPT = `
