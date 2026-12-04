@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Download, ExternalLink } from 'lucide-react';
 
-export default function PdfViewer({ src, name = 'resume.pdf', setTitle }) {
+export default function PdfViewer({ src, name = 'document.pdf', setTitle }) {
   useEffect(() => { setTitle?.(`${name} - Document Viewer`); }, [name, setTitle]);
   return (
     <div className="h-full flex flex-col bg-[#1f2129] text-[#dfe3ea] text-[13px]">

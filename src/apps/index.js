@@ -25,7 +25,7 @@ export const APPS = {
   kalivm: { title: 'Kali Linux (real VM)', Icon: KaliVMIcon, Component: KaliVM, size: [860, 540], single: true },
   settings: { title: 'Settings', Icon: SettingsAppIcon, Component: Settings, size: [640, 460], single: true },
   sysmon: { title: 'System Monitor', Icon: MonitorAppIcon, Component: SystemMonitor, size: [720, 520], single: true },
-  mail: { title: 'Mail', Icon: MailIcon, Component: Mail, size: [640, 560], single: true },
+  mail: { title: 'Contact · LinkedIn', Icon: MailIcon, Component: Mail, size: [640, 560], single: true },
   wireshark: { title: 'Wireshark', Icon: SharkIcon, Component: PacketViewer, size: [900, 580], single: true },
   browser: { title: 'Firefox ESR', Icon: BrowserAppIcon, Component: Browser, size: [1000, 640] },
 };

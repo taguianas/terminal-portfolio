@@ -31,7 +31,7 @@ export const COMMANDS = {
   weather: 'Live weather (weather <city>)',
   contact: 'How to reach me',
   recruiter: 'One-page profile for recruiters',
-  mail: 'Open the mail app to contact me',
+  linkedin: 'Contact me on LinkedIn',
   settings: 'Open the settings app',
   top: 'Open the system monitor',
   wireshark: 'Open the packet capture viewer',
@@ -281,7 +281,7 @@ export default function Terminal({ initialCommand, onExit, active = true, mobile
       case 'help': {
         const groups = [
           ['Files', ['ls', 'cd', 'cat', 'open', 'pwd', 'mkdir', 'touch', 'echo']],
-          ['Portfolio', ['recruiter', 'mail', 'neofetch', 'nmap', 'msfconsole', 'contact', 'github', 'weather']],
+          ['Portfolio', ['recruiter', 'linkedin', 'neofetch', 'nmap', 'msfconsole', 'contact', 'github', 'weather']],
           ['Desktop apps', ['kali-vm', 'firefox', 'thunar', 'mousepad', 'settings', 'top']],
           ['System', ['whoami', 'uname', 'ifconfig', 'date', 'history', 'clear', 'sudo', 'matrix', 'reboot', 'exit']],
         ];
@@ -432,10 +432,10 @@ export default function Terminal({ initialCommand, onExit, active = true, mobile
         os.openApp('sysmon');
         return { out: <div className={DIM}>Opening the system monitor ...</div> };
 
+      case 'linkedin':
       case 'mail':
-      case 'sendmail':
         os.openApp('mail');
-        return { out: <div className={DIM}>Opening the mail app ...</div> };
+        return { out: <div className={DIM}>Opening LinkedIn contact ...</div> };
 
       case 'recruiter':
       case 'hire':

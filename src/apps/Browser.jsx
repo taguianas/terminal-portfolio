@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, RotateCw, Home, Lock, Menu, X, Plus, ExternalLink, ShieldAlert, Search, Globe, Info } from 'lucide-react';
 import { CONFIG, BLOCKED_HOSTS } from '../config';
-import { useOS } from '../os/OSContext';
 import { HOME } from '../data/fs';
 
 // A working browser window: real web pages load inside it.
@@ -54,7 +53,6 @@ const newTab = (url = HOME_URL) => ({ id: tabSeq++, hist: [url], idx: 0, reload:
 
 // ------------------------------------------------------------------
 export default function Browser({ url: startUrl = HOME_URL, setTitle }) {
-  const os = useOS();
   const [tabs, setTabs] = useState(() => [newTab(startUrl)]);
   const [activeId, setActiveId] = useState(() => tabs[0].id);
   const tab = tabs.find((t) => t.id === activeId) || tabs[0];
@@ -71,7 +69,6 @@ export default function Browser({ url: startUrl = HOME_URL, setTitle }) {
 
   const nav = (u) => {
     if (!u) return;
-    if (u.startsWith('mailto:')) { window.location.href = u; return; }
     updateTab(tab.id, (t) => ({ ...t, hist: [...t.hist.slice(0, t.idx + 1), u], idx: t.idx + 1 }));
   };
 

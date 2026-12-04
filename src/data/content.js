@@ -1,8 +1,9 @@
 import { CONFIG } from '../config.js';
+import { OPPORTUNITY } from './opportunity.js';
 
 // ---------------------------------------------------------------
 //  Text of every file on the desktop.
-//  Source: Anas's CV (October 2026) and his public GitHub.
+//  Public professional profile and projects.
 //  Keep in sync with src/data/profile.js (the recruiter view).
 // ---------------------------------------------------------------
 
@@ -40,9 +41,9 @@ export const README = `
 export const ABOUT = `
 Hi, I am ${CONFIG.fullName}.
 
-Fourth-year cybersecurity engineering student at ESAIP (Angers,
-France), specializing in cybersecurity and networks. I am looking
-for a one-year work-study program (alternance) from October 2026.
+Fifth-year cybersecurity engineering student at ESAIP (Angers,
+France), specializing in cybersecurity and networks.
+${OPPORTUNITY.en}
 
 I work mostly Blue Team and SOC: threat detection, incident
 response and SIEM/SOAR (Wazuh, Splunk, TheHive, Shuffle), with
@@ -150,8 +151,7 @@ LinkedIn .. ${CONFIG.linkedin}
 GitHub .... https://github.com/${CONFIG.github}
 TryHackMe . https://tryhackme.com/p/anastagui
 
-Open to a one-year work-study program (alternance) from
-October 2026, in SOC, cybersecurity, systems or networks.
+${OPPORTUNITY.en}
 Based in Angers, open to relocation in France. Driving licence.
 `;
 

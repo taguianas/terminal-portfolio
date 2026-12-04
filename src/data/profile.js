@@ -1,3 +1,5 @@
+import { OPPORTUNITY } from './opportunity.js';
+
 // ---------------------------------------------------------------
 //  Recruiter profile (FR / EN).
 // ---------------------------------------------------------------
@@ -14,15 +16,15 @@ export const PROFILE = {
   fr: {
     title: 'Étudiant ingénieur en cybersécurité',
     focus: 'SOC · Blue Team · Sécurité offensive',
-    availability: "Recherche une alternance d'un an · Dès octobre 2026",
+    availability: OPPORTUNITY.fr,
     location: 'Angers · Mobilité France · Permis B',
     about:
-      "Étudiant ingénieur en 4e année à l'ESAIP (Informatique & Réseaux), spécialisé en cybersécurité et réseaux. " +
+      "Étudiant ingénieur en 5e année à l'ESAIP (Informatique & Réseaux), spécialisé en cybersécurité et réseaux. " +
       "Orienté Blue Team et SOC : détection de menaces, réponse aux incidents, SIEM/SOAR (Wazuh, Splunk, TheHive, Shuffle), " +
       "avec une vraie pratique offensive en CTF et en labs. Ce qui me motive : comprendre un système en profondeur pour mieux le protéger. " +
-      "Curieux, rigoureux et orienté service, je cherche une alternance d'un an pour contribuer à des projets concrets.",
+      "Curieux, rigoureux et orienté service. " + OPPORTUNITY.fr,
     facts: [
-      ['4e année', "Cycle ingénieur ESAIP"],
+      ['5e année', "Cycle ingénieur ESAIP"],
       ['3 stages', 'Systèmes, réseau et support'],
       ['Top 2 %', 'TryHackMe'],
       ['Google', 'Certificat Cybersécurité'],
@@ -31,15 +33,15 @@ export const PROFILE = {
   en: {
     title: 'Cybersecurity Engineering Student',
     focus: 'SOC · Blue Team · Offensive security',
-    availability: 'Looking for a 1-year work-study (alternance) · From October 2026',
+    availability: OPPORTUNITY.en,
     location: 'Angers, France · Open to relocation in France · Driving licence',
     about:
-      'Fourth-year engineering student at ESAIP (Computer Science & Networks), specializing in cybersecurity and networks. ' +
+      'Fifth-year engineering student at ESAIP (Computer Science & Networks), specializing in cybersecurity and networks. ' +
       'Focused on Blue Team and SOC work: threat detection, incident response, SIEM/SOAR (Wazuh, Splunk, TheHive, Shuffle), ' +
       'with hands-on offensive practice through CTFs and labs. What drives me: understanding a system in depth to protect it better. ' +
-      'Curious, rigorous and service-minded, I am looking for a one-year work-study position to contribute to real projects.',
+      'Curious, rigorous and service-minded. ' + OPPORTUNITY.en,
     facts: [
-      ['4th year', 'ESAIP engineering program'],
+      ['5th year', 'ESAIP engineering program'],
       ['3 internships', 'Systems, network and support'],
       ['Top 2%', 'TryHackMe'],
       ['Google', 'Cybersecurity Certificate'],
@@ -253,10 +255,9 @@ export const UI = {
     viewCode: 'Voir le code',
     explore: 'Explorer le bureau Kali',
     exploreSub: 'Ce portfolio est aussi une machine Kali Linux interactive, avec une vraie VM Kali dans le navigateur.',
-    print: 'Imprimer / PDF',
     back: 'Bureau Kali',
-    ctaTitle: 'Discutons de votre alternance',
-    ctaText: 'Disponible pour un entretien, en présentiel à Angers ou en visio.',
+    ctaTitle: 'Discutons de mon stage de fin d’études',
+    ctaText: OPPORTUNITY.fr,
   },
   en: {
     nav: ['About', 'Experience', 'Projects', 'Skills', 'Education', 'Volunteering'],
@@ -275,9 +276,8 @@ export const UI = {
     viewCode: 'View code',
     explore: 'Explore the Kali desktop',
     exploreSub: 'This portfolio is also an interactive Kali Linux machine, with a real Kali VM running in your browser.',
-    print: 'Print / PDF',
     back: 'Kali desktop',
-    ctaTitle: 'Let’s talk about your work-study position',
-    ctaText: 'Available for an interview, in person in Angers or by video call.',
+    ctaTitle: 'Let’s discuss my final-year internship',
+    ctaText: OPPORTUNITY.en,
   },
 };

@@ -18,7 +18,8 @@ on:
       - 'kali-vm/**'
       - 'src/data/fs.js'
       - 'src/config.js'
-      - 'public/resume.pdf'
+      - 'src/data/content.js'
+      - 'src/data/opportunity.js'
       - '.github/workflows/kali-vm-image.yml'
 
 permissions:

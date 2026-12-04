@@ -13,7 +13,7 @@ export function buildMenu(act) {
     settings: { name: 'Settings', desc: 'Wallpaper, sound, about', Icon: I(Settings, '#9aa3b2'), run: () => act.app('settings') },
     wireshark: { name: 'Wireshark', desc: 'Inspect a sample network capture', Icon: I(Radar, '#1a7fc4'), run: () => act.app('wireshark') },
     sysmon: { name: 'System Monitor', desc: 'Live CPU, memory and processes', Icon: I(Cpu, '#4fd16b'), run: () => act.app('sysmon') },
-    mail: { name: 'Mail', desc: 'Contact me', Icon: I(Users, '#2d7cf0'), run: () => act.app('mail') },
+    mail: { name: 'LinkedIn', desc: 'Contact me', Icon: I(Users, '#2d7cf0'), run: () => act.app('mail') },
     kalivm: { name: 'Kali Linux (real VM)', desc: 'A real Kali booted in your browser', Icon: I(TermI, '#5aa2ff'), run: () => act.app('kalivm') },
     terminal: { name: 'Terminal Emulator', desc: 'Use the command line', Icon: I(TermI, '#4fd16b'), run: () => act.app('terminal') },
     files: { name: 'File Manager', desc: 'Browse the file system', Icon: I(LayoutGrid, '#5aa2ff'), run: () => act.app('files') },

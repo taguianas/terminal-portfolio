@@ -22,7 +22,7 @@ const LOGS = [
 ];
 
 const VERBOSE = [
-  ['', '[    0.000000] Linux version 6.12.38+kali-amd64 (visitor@portfolio.local) (gcc-14 (Debian 14.2.0-19) 14.2.0) #1 SMP PREEMPT_DYNAMIC Kali 6.12.38-1kali1'],
+  ['', '[    0.000000] Linux version 6.12.38+kali-amd64 (portfolio-build-host) (gcc-14 (Debian 14.2.0-19) 14.2.0) #1 SMP PREEMPT_DYNAMIC Kali 6.12.38-1kali1'],
   ['', '[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.12.38+kali-amd64 root=UUID=3f6c1a2e-8d4b-4c71-9b2e-a7d5c0e41f93 ro'],
   ['', `[    0.000000] DMI: Portfolio Megatrends Browser VM/${navigator.hardwareConcurrency || 4} cores, BIOS 2.22.1287 10/13/2026`],
   ['', '[    0.012034] smpboot: Allowing CPUs, 0 hotplug CPUs'],

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:privacy": "node scripts/check-public-profile.mjs"
   },
   "dependencies": {
     "@leaningtech/cheerpx": "1.4.0",

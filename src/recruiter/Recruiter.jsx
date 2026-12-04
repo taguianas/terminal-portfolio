@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Mail, MapPin, Printer, ArrowUpRight, Terminal as TerminalIcon, Briefcase, GraduationCap, ShieldCheck, Languages, Heart } from 'lucide-react';
+import { MapPin, ArrowUpRight, Terminal as TerminalIcon, Briefcase, GraduationCap, ShieldCheck, Languages, Heart } from 'lucide-react';
 import { PROFILE as P, UI } from '../data/profile';
 
-// Recruiter mode: a clean, printable one-page profile for people who
+// Recruiter mode: a clear one-page profile for people who
 // don't have time to explore the Kali desktop. FR / EN.
 
 const GithubIcon = ({ size = 16 }) => (
@@ -90,7 +90,6 @@ export default function Recruiter({ onExit }) {
                 <button key={l} onClick={() => setLang(l)} className={`px-2.5 py-1 ${lang === l ? 'bg-[#16181d] text-white' : 'text-[#4b5260] hover:bg-[#f1f3f6]'}`}>{l.toUpperCase()}</button>
               ))}
             </div>
-            <button onClick={() => window.print()} title={t.print} className="hidden sm:flex p-2 rounded-md text-[#4b5260] hover:bg-[#f1f3f6]"><Printer size={16} /></button>
             <button onClick={onExit} className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#0f1115] text-white text-[13px] font-medium hover:bg-[#262a33]">
               <TerminalIcon size={14} /> <span className="hidden sm:inline">{t.back}</span>
             </button>
@@ -112,7 +111,7 @@ export default function Recruiter({ onExit }) {
             <p className="mt-4 flex items-center gap-1.5 text-[14px] text-[#6b7280]"><MapPin size={15} /> {L.location}</p>
             <div className="mt-7 flex flex-wrap gap-2.5 print:hidden">
               <a href={P.links.linkedin} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#dfe2e7] hover:border-[#b9bfc9] font-medium text-[14.5px]">
-                <Mail size={16} /> {t.contact}
+                <LinkedinIcon /> {t.contact}
               </a>
               <IconLink href={P.links.linkedin} label="LinkedIn"><LinkedinIcon /></IconLink>
               <IconLink href={P.links.github} label="GitHub"><GithubIcon /></IconLink>
@@ -281,7 +280,7 @@ export default function Recruiter({ onExit }) {
             <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight">{t.ctaTitle}</h2>
             <p className="mt-2 text-[#aeb4c0] text-[15.5px]">{t.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <a href={P.links.linkedin} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5fd6] hover:bg-[#2a6ef0] font-medium text-[14.5px]"><Mail size={16} /> LinkedIn</a>
+              <a href={P.links.linkedin} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1d5fd6] hover:bg-[#2a6ef0] font-medium text-[14.5px]"><LinkedinIcon /> LinkedIn</a>
               <a href={P.links.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 font-medium text-[14.5px]"><LinkedinIcon /> LinkedIn</a>
             </div>
           </div>
