@@ -67,7 +67,13 @@ jobs:
         uses: docker/setup-qemu-action@v3
 
       - name: Build the i386 Kali image
-        run: docker build --platform=linux/386 --tag $TAG kali-vm
+        run: |
+          # Resolve the package entry point on the runner; Docker's build
+          # namespace currently fails to resolve it. Build-only host entries
+          # are not stored in the published image.
+          KALI_ADDRESS=$(getent ahostsv4 http.kali.org | awk 'NR == 1 {print $1}')
+          test -n "$KALI_ADDRESS"
+          docker build --network=host --add-host "http.kali.org:$KALI_ADDRESS" --platform=linux/386 --tag $TAG kali-vm
 
       - name: Create container
         run: echo "CONTAINER_ID=$(docker create --platform=linux/386 $TAG)" >> $GITHUB_ENV
