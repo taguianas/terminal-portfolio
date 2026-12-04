@@ -48,6 +48,21 @@ jobs:
       - name: Export portfolio files into the image folder
         run: node kali-vm/export-home.mjs
 
+      # This only configures the disposable build runner, not the VM image.
+      - name: Repair build-runner Docker DNS
+        run: |
+          getent ahostsv4 http.kali.org
+          sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('/etc/docker/daemon.json')
+          config = json.loads(path.read_text()) if path.exists() else {}
+          config['dns'] = ['1.1.1.1', '8.8.8.8']
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(config))
+          PY
+          sudo systemctl restart docker
+
       - name: Set up QEMU (i386 emulation for the build)
         uses: docker/setup-qemu-action@v3
 
@@ -74,6 +89,10 @@ jobs:
           sudo mkfs.ext2 -r 0 $IMAGE_NAME
           sudo mount -o loop -t ext2 $IMAGE_NAME /mnt/
           sudo docker cp -a ${CONTAINER_ID}:/ /mnt/
+          test ! -e /mnt/home/kali/resume.pdf
+          while IFS= read -r -d '' file; do
+            sudo cmp "$file" "/mnt/home/kali/${file#kali-vm/home/}"
+          done < <(find kali-vm/home -type f -print0)
           sudo umount /mnt/
 
       # .txt suffix lets GitHub Pages compress the chunks
